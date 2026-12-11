@@ -94,6 +94,15 @@
           (when (or querying? show-idle?) (map (partial command-item part-attrs) items)))
     [:ui-command-empty [:span (:empty part-attrs) (or empty-label "No results")]]]])
 
+(defn- command-filter [items filter-items]
+  (let [last-query* (volatile! nil)
+        visible-values* (volatile! nil)]
+    (fn [^js item query]
+      (when (not= query @last-query*)
+        (vreset! visible-values* (into #{} (map :value) (filter-items items query)))
+        (vreset! last-query* query))
+      (contains? @visible-values* (.-value item)))))
+
 (defn- bind-command! [querying? ^js node ^js input]
   (let [props* (volatile! nil)
         ^js results (.querySelector node "[data-command-results]")
@@ -126,7 +135,12 @@
                               (when on-select (on-select value))))) false)]
     (.observe observer input #js {:attributeFilter #js ["aria-expanded" "aria-activedescendant"]})
     {:sync! (fn [props]
-              (vreset! props* props)
+              (let [{:keys [items filter-items]} props
+                    previous @props*]
+                (vreset! props* props)
+                (when (or (not= filter-items (:filter-items previous))
+                          (and filter-items (not= items (:items previous))))
+                  (set! (.-filter node) (when filter-items (command-filter items filter-items)))))
               (set-querying! (.-query node)))
      :cleanup! #(do (.disconnect observer) (unquery!) (unact!))}))
 

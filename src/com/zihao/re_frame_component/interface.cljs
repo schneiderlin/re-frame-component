@@ -713,6 +713,8 @@
   is rendered separately (`[data-command-description]`) for styling as a second
   line; the label uses `[data-command-label]`.
 
+  Optional `:filter-items` receives the items and raw query for non-blank input.
+  It returns the visible subset; the picker retains the original item order.
   Results appear only for a non-blank query unless `:show-idle?` is true.
    Activation clears the query before
   invoking `:on-select` with the item's value. `:empty-label` defaults to
