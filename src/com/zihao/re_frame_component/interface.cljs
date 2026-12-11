@@ -715,6 +715,9 @@
 
   Optional `:filter-items` receives the items and raw query for non-blank input.
   It returns the visible subset; the picker retains the original item order.
+  Optional `:groups` lists group descriptors (`:id`, `:label`, optional `:hint`)
+  in display order. `:item-group` returns the declared group ID of each item.
+  `:item-icon` optionally renders a decorative icon for an item.
   Results appear only for a non-blank query unless `:show-idle?` is true.
    Activation clears the query before
   invoking `:on-select` with the item's value. `:empty-label` defaults to

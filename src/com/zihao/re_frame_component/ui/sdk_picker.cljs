@@ -78,20 +78,36 @@
   ;; The SDK writes both the displayed text and the native disabled/ARIA state.
   [:input (dissoc input-attrs :value :default-value :disabled :type)])
 
-(defn- command-item [parts {:keys [value label keywords description]}]
+(defn- command-item [parts item-icon {:keys [value label keywords description] :as item}]
   ^{:key value}
   [:ui-command-item (assoc (:item parts) :value value :label label :keywords (str/join "," keywords))
+   (when item-icon (item-icon item))
    [:span {:data-command-label ""} label]
    (when (seq description)
      [:span (assoc (:description parts) :data-command-description "") description])])
 
-(defn- command-markup [querying? {:keys [items attrs input-attrs empty-label part-attrs show-idle?]}]
+(defn- command-rows [{:keys [items groups item-group item-icon part-attrs]}]
+  (let [row (partial command-item part-attrs item-icon)]
+    (if (seq groups)
+      (let [by-group (group-by item-group items)]
+        (for [{:keys [id label hint]} groups
+              :let [members (get by-group id)]
+              :when (seq members)]
+          ^{:key id}
+          (into [:ui-command-group {:data-command-group (name id)}
+                 [:ui-command-group-label {:data-command-group-label ""}
+                  label
+                  (when hint [:kbd {:aria-hidden true} hint])]]
+                (map row members))))
+      (map row items))))
+
+(defn- command-markup [querying? {:keys [attrs input-attrs empty-label part-attrs show-idle?] :as props}]
   [:ui-command (dissoc attrs :value :default-value :query :default-query
                        :pages :default-pages :items)
    [:ui-command-input (input-markup input-attrs)]
    [:div (assoc (:content part-attrs) :data-command-results "" :hidden (not (or querying? show-idle?)))
     (into [:ui-command-list (:list part-attrs)]
-          (when (or querying? show-idle?) (map (partial command-item part-attrs) items)))
+          (when (or querying? show-idle?) (command-rows props)))
     [:ui-command-empty [:span (:empty part-attrs) (or empty-label "No results")]]]])
 
 (defn- command-filter [items filter-items]
