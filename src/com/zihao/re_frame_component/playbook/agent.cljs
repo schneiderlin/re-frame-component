@@ -28,13 +28,14 @@
     (sequential? value) (mapv json-data value)
     :else value))
 
-(defn- scene-entry [{:keys [id title doc component scope tags]}]
+(defn- scene-entry [{:keys [id title doc component scope tags audit]}]
   (cond-> {:id (id->str id)
            :title title
            :component (id->str component)
            :scope (id->str scope)
            :tags (mapv id->str (sort-by str tags))}
-    doc (assoc :doc doc)))
+    doc (assoc :doc doc)
+    audit (assoc :audit audit)))
 
 (defn catalog-data
   "Serializable catalog for `globalThis.__reFrame2Playbook.catalog()`."
