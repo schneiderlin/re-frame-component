@@ -1,0 +1,64 @@
+.edn-inspector {
+  color: #22344a;
+  font: 14px/1.6 system-ui, sans-serif;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.edn-inspector :is(.edi-toolbar, .edi-group, .edi-row, .edi-actions, ui-collapsible-trigger button) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.edn-inspector .edi-toolbar {
+  border-bottom: 1px solid #d6dfe9;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.edn-inspector small { color: #53657a; font-size: 12px; }
+.edn-inspector .edi-toolbar small { margin-right: auto; }
+.edn-inspector button {
+  appearance: none;
+  color: #245994;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font: inherit;
+  cursor: pointer;
+}
+.edn-inspector button:is(:hover:not(:disabled), [aria-pressed=true]) { background: #e6f0fe; }
+.edn-inspector button.edi-save { background: #175596; color: white; }
+.edn-inspector button.edi-save:hover:not(:disabled) { background: #103f74; }
+.edn-inspector button:disabled { cursor: not-allowed; opacity: .52; }
+.edn-inspector :focus-visible { outline: 2px solid #1868bf; outline-offset: 1px; }
+.edn-inspector .edi-actions { margin-left: auto; gap: 0; font-size: 13px; }
+.edn-inspector .edi-row { padding: 4px 0 4px 8px; border-top: 1px solid #edf1f6; }
+.edn-inspector ui-collapsible-trigger { min-width: 0; }
+.edn-inspector ui-collapsible-panel { min-width: 0; flex: 0 0 100%; }
+.edn-inspector .edi-chevron { width: 12px; height: 12px; }
+.edn-inspector ui-collapsible-trigger[data-open] .edi-chevron { transform: rotate(90deg); }
+.edn-inspector .edi-children { border-inline-start: 1px solid #d6dfe9; padding-inline-start: 10px; }
+.edn-inspector :is(code, textarea) {
+  font: 13px/1.65 ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.edn-inspector .edi-key { color: #614299; font-weight: 600; }
+.edn-inspector .edi-value { flex: 1 1 14ch; min-width: 0; }
+.edn-inspector [data-kind=string] > .edi-row .edi-value { color: #176553; }
+.edn-inspector textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #aabacf;
+  border-radius: 5px;
+  color: inherit;
+  background: #fafcff;
+  resize: vertical;
+}
+.edn-inspector .edi-diff > div { margin-bottom: 12px; }
+.edn-inspector :is(.edi-minus, .edi-plus, .edi-error) { padding: 6px 10px; }
+.edn-inspector :is(.edi-minus, .edi-error) { color: #992338; background: #fff0f1; }
+.edn-inspector .edi-plus { color: #166144; background: #e6f7ed; }
