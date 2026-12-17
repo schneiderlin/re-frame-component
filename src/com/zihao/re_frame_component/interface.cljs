@@ -634,6 +634,14 @@
   "Tag name of a branch row's children container (`\"ui-tree-group\"`)."
   tree/group-tag)
 
+(defn tree-row-capture
+  "Run a row's capture handler only outside its expander and embedded actions."
+  [capture]
+  (let [controls (str tree-indicator-tag ",[data-row-action]")]
+    (fn [event]
+      (when-not (.closest (.-target event) controls)
+        (capture event)))))
+
 (defn disclosure
   "Renders one disclosure: a trigger a person presses and the panel it shows.
 
