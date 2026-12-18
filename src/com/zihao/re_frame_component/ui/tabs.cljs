@@ -66,12 +66,28 @@
    [:button (tab-button-attrs item opts)
     (:label item)]))
 
+(defn- move-focus! [event]
+  ;; Manual activation: moving focus must not discard an edited panel.
+  (let [root (.-currentTarget event)
+        vertical? (= "vertical" (.getAttribute root "aria-orientation"))
+        key (.-key event)
+        step (cond
+               (= key (if vertical? "ArrowUp" "ArrowLeft")) -1
+               (= key (if vertical? "ArrowDown" "ArrowRight")) 1)]
+    (when (and (not (.-defaultPrevented event)) (or step (#{"Home" "End"} key)))
+      (let [tabs (.querySelectorAll root ":scope > [role=tab]:enabled")
+            n (.-length tabs)
+            i (.indexOf (js/Array.from tabs) (.-target event))]
+        (when (>= i 0)
+          (.preventDefault event)
+          (.focus (aget tabs (case key "Home" 0 "End" (dec n) (mod (+ i step) n)))))))))
+
 (defn tab-list
   ([items]
    (tab-list items {}))
   ([items {:keys [active-id class attrs tab-options aria-label]}]
    (into [:div (cond-> (merge-attrs
-                        {:role "tablist"
+                        {:role "tablist" :on-key-down move-focus!
                          :data-component "re-frame-tab-list"}
                         attrs)
                  class

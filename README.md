@@ -82,6 +82,23 @@ keeps its frame. The browser inspection bridge is available in either mode as
 served from `/re-frame-component/playbook.css` when this component's resources
 are on the application classpath.
 
+## Native forms and controls
+
+Use `com.zihao.re-frame-component.interface.controls` for unstyled actions,
+links, notices, tables and browser-owned form drafts. `form` prevents navigation
+and passes a `FormData` snapshot to `:on-data` after native validation. Use
+`.getAll` for repeated names. Buttons default to `type="button"`; mark the
+submit action explicitly. `native-select` accepts `:items` with `:value`,
+`:label` and optional `:disabled?`. Use it for form fields, empty-string
+options and native validation. Use `interface/select` for a custom picker.
+
+```clojure
+[control/form {:on-data #(save! (.get % "title"))}
+ [:label "Title" [control/input {:name "title" :required true}]]
+ [control/button {:on-click cancel!} "Cancel"]
+ [control/button {:type "submit"} "Save"]]
+```
+
 ## IME-safe inputs
 
 ```clojure
