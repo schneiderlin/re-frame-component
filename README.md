@@ -1,6 +1,6 @@
 # Re-Frame Component
 
-Reusable Reagent UI primitives, Web UI Playbook, and legacy routing helpers for
+Reusable Reagent UI primitives and legacy routing helpers for
 re-frame2 apps. Applications own domain state, validation, resource effects,
 copy and styling. This is an independent library, not an official day8 project.
 
@@ -48,39 +48,7 @@ existing component path and keep a `:local/root` dependency. Initialize it with
 `git submodule update --init --recursive`; consumers should pin the same commit
 whether they use a submodule or a tools.deps Git dependency.
 
-## Web UI Playbook
-
-The public interface exposes a shared Catalog and Stage for flat, independently
-addressable Scenes. A Scene names a registered re-frame2 view and contains only
-data-shaped args, initial events, scope, and metadata. Each selected Scene runs
-inside a fresh re-frame2 frame that is destroyed on unmount, keeping product,
-catalog, and Scene state separate.
-
-Apps own fixtures, Scene declarations, and catalog aggregation. Modules declare
-Scenes as data with `playbook-module-scenes`; the app assembles them with the
-pure `playbook-catalog-scenes` and passes the result to the shell as `:scenes`
-(a deref-able). There is no process-global catalog, so an app can add Scenes at
-any time — including from a lazily loaded module — by updating that source.
-
-```clojure
-;; app-owned aggregation
-(def once-scenes (r/atom (rfc/playbook-catalog-scenes
-                          (navigation/scenes)
-                          (release-card/scenes))))
-
-;; embedded in the app's own shell
-[rfc/playbook-catalog {:embedded? true :scenes once-scenes}]
-
-;; or a standalone surface that recognizes #/playbook before product startup
-(rfc/playbook-mount! dom-node {:scenes once-scenes})
-```
-
-Because the shell derefs `:scenes` inside its render fn, a Reaction or ratom
-source re-renders the Catalog in place; the selected Scene is not remounted and
-keeps its frame. The browser inspection bridge is available in either mode as
-`globalThis.__reFrame2Playbook`, and reports the same source. The stylesheet is
-served from `/re-frame-component/playbook.css` when this component's resources
-are on the application classpath.
+For Scene previews, use [re-frame-playbook](https://github.com/schneiderlin/re-frame-playbook) independently.
 
 ## Native forms and controls
 
@@ -318,7 +286,7 @@ clojure -M:test
 npm run check:cljs
 ```
 
-The JVM suite runs the pure Playbook, route, activation, multi-step, range and
+The JVM suite runs the pure route, activation, multi-step, range and
 table-filter model tests. The CLJS check compiles the complete public interface
 and all its dependencies into an isolated output directory; it is not a browser
 interaction test or an IME compatibility guarantee.

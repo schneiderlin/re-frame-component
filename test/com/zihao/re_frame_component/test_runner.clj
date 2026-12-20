@@ -1,7 +1,5 @@
 (ns com.zihao.re-frame-component.test-runner
   (:require [clojure.test :as test]
-            [com.zihao.re-frame-component.playbook.model-test]
-            [com.zihao.re-frame-component.playbook.route-test]
             [com.zihao.re-frame-component.router.activation-test]
             [com.zihao.re-frame-component.router.model-test]
             [com.zihao.re-frame-component.ui.disclosure.model-test]
@@ -17,8 +15,6 @@
 (defn -main [& _]
   (let [{:keys [fail error]}
         (test/run-tests
-         'com.zihao.re-frame-component.playbook.model-test
-         'com.zihao.re-frame-component.playbook.route-test
          'com.zihao.re-frame-component.router.activation-test
          'com.zihao.re-frame-component.router.model-test
          'com.zihao.re-frame-component.ui.disclosure.model-test

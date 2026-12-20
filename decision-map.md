@@ -2,10 +2,6 @@
 
 Canonical decisions:
 
-- [Re-frame2 Web UI Playbook And Visual Agent Loop](../../docs/decisions/re-frame2-visual-agent-loop.md)
-  Affects: shared Catalog and Stage ownership, flat data-shaped Scenes,
-  per-Scene frame isolation, Stage DOM containment, public Playbook APIs,
-  stable routes, and the browser inspection bridge.
 - [UI Behavior Comes From ui-sdk](../../docs/decisions/ui-sdk-behaviors.md)
   Affects: `ui/anchor` and its interface own positioning and the dismissal
   stack, `ui/switch` and its interface own a controlled boolean's press, focus
@@ -24,8 +20,7 @@ Canonical decisions:
   `resources/public/re-frame-component/ui-sdk/`, a DOM write rule, and no paint.
 - [Web Design System](../../docs/decisions/design-system.md)
   Affects: interaction components remain visual-identity-neutral and own their
-  accessibility and overlay mechanics; the Catalog hosts app-supplied fixed
-  tool destinations without owning product tokens or visual systems.
+  accessibility and overlay mechanics.
 - [A Landing Marks Its Target As A Fact](../../docs/decisions/landing-highlight.md)
   Affects: `ui/landing` and its interface own the arrival — the previous mark is
   removed, the target is centred, focused and flashed, and carries `data-landed`
