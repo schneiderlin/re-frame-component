@@ -7,6 +7,33 @@
   [attrs & children]
   (into [:button (merge {:type "button"} attrs)] children))
 
+(defn text-location-binding
+  "Invoke on-location for a modified click or F12 on a text selection. Measure
+  from the matching element, across syntax spans, in zero-based UTF-16 units."
+  [selector on-location]
+  (let [visit (fn [event node offset]
+                (when-let [el (some-> node .-parentElement (.closest selector))]
+                  (when (.contains (.-currentTarget event) el)
+                    (let [range (.createRange js/document)]
+                      (.setStart range el 0)
+                      (.setEnd range node offset)
+                      (.preventDefault event)
+                      (on-location el (count (.toString range)) (.-altKey event))))))]
+    {:on-click (fn [event]
+                 (when (or (.-metaKey event) (.-ctrlKey event))
+                   (let [x (.-clientX event) y (.-clientY event)]
+                     (if (.-caretPositionFromPoint js/document)
+                       (when-let [p (.caretPositionFromPoint js/document x y)]
+                         (visit event (.-offsetNode p) (.-offset p)))
+                       (when-let [p (.caretRangeFromPoint js/document x y)]
+                         (visit event (.-startContainer p) (.-startOffset p)))))))
+     :on-key-down (fn [event]
+                    (when (= "F12" (.-key event))
+                      (let [selection (.getSelection js/window)]
+                        (when (pos? (.-rangeCount selection))
+                          (let [r (.getRangeAt selection 0)]
+                            (visit event (.-startContainer r) (.-startOffset r)))))))}))
+
 (defn link
   "Ordinary links and downloads. Use navbar-nav-link for route selection."
   [{:keys [target rel] :as attrs} & children]

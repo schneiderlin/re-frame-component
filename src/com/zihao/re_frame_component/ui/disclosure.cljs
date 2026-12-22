@@ -131,10 +131,15 @@
       :reagent-render
       (fn [props]
         (when (or (elements-ready?) (= :ready @elements-state))
-          (assoc-in (model/markup props) [1 :ref]
-                    (fn [node]
-                      (reset! node* node)
-                      (when node (sync! props))))))})))
+          ;; Static markup needs hidden before upgrade. The live element owns it
+          ;; until exit finishes; React writing it on close cancels the transition.
+          (let [tree (model/markup props)]
+            (-> tree
+                (update-in [(dec (count tree)) 1] dissoc :hidden)
+                (assoc-in [1 :ref]
+                          (fn [node]
+                            (reset! node* node)
+                            (when node (sync! props))))))))})))
 
 (defn disclosure
   "Renders one disclosure: a trigger a person presses and the panel it shows.

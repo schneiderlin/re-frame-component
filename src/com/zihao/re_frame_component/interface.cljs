@@ -5,6 +5,7 @@
    [com.zihao.re-frame-component.router.event :as router-event]
    [com.zihao.re-frame-component.router.model :as router-model]
    [com.zihao.re-frame-component.router.sub :as router-sub]
+   [com.zihao.re-frame-component.ui.avatar-picker :as avatar-picker]
    [com.zihao.re-frame-component.ui.disclosure.interface :as disclosure]
    [com.zihao.re-frame-component.ui.filter-select.interface :as filter-select]
    [com.zihao.re-frame-component.ui.anchor.interface :as anchor]
@@ -16,6 +17,7 @@
    [com.zihao.re-frame-component.ui.popup.interface :as popup]
    [com.zihao.re-frame-component.ui.sdk-picker :as sdk-picker]
    [com.zihao.re-frame-component.ui.segmented-control.interface :as segmented-control]
+   [com.zihao.re-frame-component.ui.submenu :as submenu]
    [com.zihao.re-frame-component.ui.switch.interface :as switch]
    [com.zihao.re-frame-component.ui.table-filter.interface :as table-filter]
    [com.zihao.re-frame-component.ui.thread-ref.interface :as thread-ref]
@@ -23,6 +25,9 @@
    [com.zihao.re-frame-component.ui.tabs.interface :as tabs]
    [com.zihao.re-frame-component.ui.tag.interface :as tag]
    [com.zihao.re-frame-component.ui.tree.interface :as tree]))
+
+(def avatar-cropper avatar-picker/picker)
+(def submenu submenu/submenu)
 
 (defn popup-frame
   "Renders a headless modal overlay and dialog panel around `content`.

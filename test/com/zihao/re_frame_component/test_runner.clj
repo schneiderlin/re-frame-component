@@ -2,6 +2,7 @@
   (:require [clojure.test :as test]
             [com.zihao.re-frame-component.router.activation-test]
             [com.zihao.re-frame-component.router.model-test]
+            [com.zihao.re-frame-component.ui.avatar-crop-test]
             [com.zihao.re-frame-component.ui.disclosure.model-test]
             [com.zihao.re-frame-component.ui.filter-select.model-test]
             [com.zihao.re-frame-component.ui.multi-step.model-test]
@@ -17,6 +18,7 @@
         (test/run-tests
          'com.zihao.re-frame-component.router.activation-test
          'com.zihao.re-frame-component.router.model-test
+         'com.zihao.re-frame-component.ui.avatar-crop-test
          'com.zihao.re-frame-component.ui.disclosure.model-test
          'com.zihao.re-frame-component.ui.filter-select.model-test
          'com.zihao.re-frame-component.ui.multi-step.model-test
