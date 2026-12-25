@@ -17,7 +17,6 @@
    [com.zihao.re-frame-component.ui.popup.interface :as popup]
    [com.zihao.re-frame-component.ui.sdk-picker :as sdk-picker]
    [com.zihao.re-frame-component.ui.segmented-control.interface :as segmented-control]
-   [com.zihao.re-frame-component.ui.submenu :as submenu]
    [com.zihao.re-frame-component.ui.switch.interface :as switch]
    [com.zihao.re-frame-component.ui.table-filter.interface :as table-filter]
    [com.zihao.re-frame-component.ui.thread-ref.interface :as thread-ref]
@@ -27,7 +26,9 @@
    [com.zihao.re-frame-component.ui.tree.interface :as tree]))
 
 (def avatar-cropper avatar-picker/picker)
-(def submenu submenu/submenu)
+(def menu sdk-picker/menu)
+(def menu-item sdk-picker/menu-item)
+(def submenu sdk-picker/submenu)
 
 (defn popup-frame
   "Renders a headless modal overlay and dialog panel around `content`.

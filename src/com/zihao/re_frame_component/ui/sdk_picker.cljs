@@ -2,6 +2,7 @@
   "Reagent bindings for the ui-sdk Web pickers."
   (:require
    [clojure.string :as str]
+   [com.zihao.re-frame-component.interface.controls :as c]
    [com.zihao.re-frame-component.ui.ime-safe :as ime-safe]
    [reagent.core :as r]))
 
@@ -297,3 +298,36 @@
 
 (defn select [props]
   [picker-element select-spec props])
+
+(defonce ^:private menu-loader (element-loader "menu"))
+
+(defn menu [{:keys [root-attrs trigger-attrs trigger panel-attrs]} & children]
+  ((:load! menu-loader))
+  (when ((:ready? menu-loader))
+    [:ui-menu root-attrs
+     [:ui-menu-trigger [c/button trigger-attrs trigger]]
+     (into [:ui-menu-content (assoc panel-attrs :keep-mounted "" :hidden true :align "end")]
+           children)]))
+
+(defn menu-item [{:keys [disabled on-select close-on-select?] :as attrs} label]
+  ;; SDK select covers both keyboard and pointer actions. React's onSelect
+  ;; listens for text selection instead of this non-bubbling custom event.
+  (let [unlisten (volatile! nil)]
+    [:ui-menu-item (cond-> {:as-child ""
+                            :ref (fn [node]
+                                   (when-let [stop @unlisten] (stop))
+                                   (vreset! unlisten (when node (listen! node "select" (fn [_] (on-select)) false)))
+                                   nil)}
+                     disabled (assoc :disabled "")
+                     (false? close-on-select?) (assoc :close-on-select "false"))
+     [c/button (dissoc attrs :disabled :on-select :close-on-select?) label]]))
+
+(defn submenu [{:keys [label trigger-attrs panel-attrs item-attrs items disabled?]}]
+  [:ui-menu-sub
+   [:ui-menu-sub-trigger (cond-> {:as-child ""} disabled? (assoc :disabled ""))
+    [c/button (assoc trigger-attrs :style {:display "flex" :align-items "center" :justify-content "space-between"})
+     label [:svg {:width 14 :height 14 :viewBox "0 0 12 12" :aria-hidden true}
+            [:path {:d "M4 2l4 4-4 4" :fill "none" :stroke "currentColor" :stroke-width 1.5}]]]]
+   [:ui-menu-sub-content (assoc panel-attrs :keep-mounted "" :hidden true :aria-label label)
+    (for [{:keys [id label on-select]} items]
+      ^{:key id} [menu-item (assoc item-attrs :data-action id :on-select on-select) label])]])
