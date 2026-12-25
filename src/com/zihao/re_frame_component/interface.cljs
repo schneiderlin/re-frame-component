@@ -233,6 +233,13 @@
   [dom-event]
   (ime-safe/input-event-composing? dom-event))
 
+(defn slider
+  "Controlled native range. Pass numeric :value, :min, :max, :step and an
+   :on-value callback receiving the next number. Other input attrs pass through."
+  [{:keys [on-value] :as attrs}]
+  [:input (assoc (dissoc attrs :on-value) :type "range"
+                 :on-change #(on-value (.. % -target -valueAsNumber)))])
+
 (defn switch
   "Renders one controlled switch for a single boolean setting.
 
